@@ -158,6 +158,7 @@ do
 
   vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
   vim.keymap.set('n', 'gl', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
+  vim.keymap.set('n', 'gre', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
 
   -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
   -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -374,6 +375,18 @@ do
       use_as_default_explorer = false,
     },
   }
+  -- Allow `:w` to synchronize file system changes (same as `=`).
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'MiniFilesBufferCreate',
+    callback = function(args)
+      local buf = args.data.buf_id
+      vim.bo[buf].buftype = 'acwrite'
+      vim.api.nvim_create_autocmd('BufWriteCmd', {
+        buffer = buf,
+        callback = function() MiniFiles.synchronize() end,
+      })
+    end,
+  })
   vim.keymap.set('n', '<leader>e', function() MiniFiles.open(vim.api.nvim_buf_get_name(0), true) end, { desc = 'Open file explorer' })
 
   -- Better Around/Inside textobjects
