@@ -1,2 +1,6 @@
 gui:
   separateStagedAndUnstagedFiles: false
+
+git:
+  diffRenderers:
+    - type: rawGit #who can read this full green highlight
