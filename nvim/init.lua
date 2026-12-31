@@ -684,6 +684,8 @@ do
 
     jdtls = {},
 
+    yamlls = {}, -- YAML formatting + schema validation (includes docker compose)
+
     postgres_lsp = {
       -- Default requires a postgres-language-server.jsonc; also work in loose .sql files / git repos
       root_markers = { 'postgres-language-server.jsonc', '.git' },
