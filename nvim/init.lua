@@ -684,6 +684,12 @@ do
 
     jdtls = {},
 
+    postgres_lsp = {
+      -- Default requires a postgres-language-server.jsonc; also work in loose .sql files / git repos
+      root_markers = { 'postgres-language-server.jsonc', '.git' },
+      workspace_required = false,
+    },
+
     emmet_language_server = {
       filetypes = { 'html' },
     },
